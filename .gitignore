@@ -1,0 +1,9 @@
+# Large local raw & 4K master video renders stay local (keep repo fast & lightweight)
+raw/
+output/
+*.mp4
+!examples/showcase_demo_1080p.mp4
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
