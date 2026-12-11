@@ -1,63 +1,76 @@
 # Locked-Camera Micro-Motion Video Prompt Cookbook (`motion_prompt_cookbook.md`)
 
-> The secret to **zero-artifact, seamless-looping 4K live wallpapers** in Google Flow (`Omni 1.2 Flash` / `Veo 3.1`) is restraint: **lock the camera 100%**, animate **only 2–3 natural continuous micro-motions**, and explicitly anchor the original brushwork and facial/architectural identity.
+> These prompts are for Google Flow **Frames to Video** with the **same still in both `+ Add start frame` and `+ Add end frame`**. Veo 3.1 Lite lists that feature as **Frames to Video: First and last**. The clip is generated so it already begins and ends on that image.
+>
+> The loop is made by that shared frame, plus motion that travels a **closed path** and is home again on the last frame. A later FFmpeg crossfade (`xfade`) blends two different moments: butterflies, petals, leaves, and snow are drawn twice, semi-transparent, at the seam. Treat `xfade` as a last resort for an almost still picture, not as the way to hide a subject that left the frame.
+
+The craft rules that still hold: **lock the camera**, animate **only 2–3** gentle motions, and anchor the original brushwork and the face or the architecture.
 
 ---
 
-## 1. The 4-Block Universal Locked-Camera Formula
+## 1. The Locked-Camera Formula (Camera Lock + Motion + Return)
 
-Whenever a user supplies **any custom image** in `inputs/`, visually inspect the image and assemble its Google Flow prompt using this exact 4-block structure:
+Whenever a user supplies **any custom image** in `inputs/`, inspect it and assemble the Flow prompt in this order:
 
 ```text
 [Block 0 — Camera Lock]
 Locked static tripod camera, zero camera pan, zero zoom, zero tilt, zero scene drift.
 
-[Block 1 — Primary Living Micro-Motion (1–2 subtle natural actions)]
-Describe the main gentle motion (e.g., soft breeze ruffling hair strands / one slow serene eye blink and gentle reopening / candle or lantern flame softly flickering / water surface gently rippling).
+[Block 1 — Primary Living Micro-Motion (1–2 actions that finish where they started)]
+One gentle action that is complete by the end. A blink starts and ends in the same eye state as the still. Hair, sleeves, and ribbons sway and settle back to their painted positions. The pose itself stays put.
 
-[Block 2 — Secondary Ambient Atmosphere (1–2 continuous loopable particles/light cues)]
-Describe slow background/foreground ambiance (e.g., translucent butterflies fluttering gracefully / soft-focus petals or snowflakes drifting languidly / subtle volumetric sunbeams or dappled leaf shadows shifting / faint wisps of steam curling upward).
+[Block 2 — Ambient Motion on a Closed Path (1–2 cues that stay inside the frame)]
+Butterflies circle and glide back to their starting spots. Petals, leaves, and snowflakes drift inside the frame and return. Steam, mist, embers, and light pulses re-form into the opening pattern. Nothing new enters, and nothing leaves for good.
 
-[Block 3 — Fidelity & Style Anchor]
-Keep the background architecture, horizon, lighting, facial identity, and exact painterly brushwork completely stable and faithful to the first frame. Seamless tranquil live wallpaper loop.
+[Block 3 — Fidelity Anchor]
+Keep the background, horizon, lighting, facial or architectural identity, and painterly brushwork stable and faithful to the first frame.
+
+[Block 4 — Shared End Frame]
+The same image is the last frame. By the final frame every moving element is back in its opening position and the picture matches the opening image.
 ```
 
 ---
 
-## 2. Modular Micro-Motion Phrase Bank (Mix & Match for Any Image)
+## 2. Modular Micro-Motion Phrase Bank
 
-| Visual Element in Image | Copy-Paste Safe Micro-Motion Phrase |
+Each phrase is a closed path. Copy it, then keep Block 4 so the model is told the end frame is the same picture.
+
+| Visual Element in Image | Copy-Paste Phrase |
 | :--- | :--- |
-| **Loose Hair & Ribbons** | `A gentle warm breeze softly ruffles loose hair strands, braids, and delicate silk ribbons in slow natural waves` |
-| **Natural Eye Blink** | `She gazes softly, then slowly closes her eyes in a serene lingering blink and gently opens them again, keeping her facial expression and gaze calm` |
-| **Butterflies / Fireflies** | `Two or three translucent iridescent butterflies flutter gracefully and unhurriedly through the sunlit air` |
-| **Petals / Leaves / Snow** | `A few soft-focus pink petals (or crimson maple leaves / fine snowflakes) drift languidly across the frame` |
-| **Rain & Puddles** | `Fine gentle rain streaks fall steadily while tiny concentric ripples shimmer across the wet puddles below` |
-| **Water / Ocean Reflections** | `Gentle sunlit ripples and sparkling light reflections shimmer smoothly across the calm water surface` |
-| **Steam / Mist / Incense** | `Slender wisps of pale warm steam (or silver morning mist) curl lazily upward and dissolve into the air` |
-| **Neon / Lanterns / Firelight** | `Warm lantern glow (or distant neon signs / hearth firelight) breathes and flickers subtly, casting soft shifting reflections` |
-| **Clouds & Dappled Light** | `Dappled leafy sunlight shifts imperceptibly across the subject while high clouds drift barely noticeably across the sky` |
-| **Embers / Spore Motes** | `Tiny glowing golden embers (or bioluminescent dust motes) float lazily upward through the dark shadowed air` |
+| **Loose Hair & Ribbons** | `A gentle breeze ruffles loose hair, braids, and silk ribbons, then lets them settle back to their exact starting positions` |
+| **Natural Eye Blink** | `The eyes begin as they are painted, close in one slow serene blink, and open again so they finish in that same state` |
+| **Butterflies / Fireflies** | `Two or three translucent butterflies circle slowly inside the frame, never flying out, and glide back to their exact starting positions` |
+| **Petals / Leaves / Snow** | `A few petals (or maple leaves, or snowflakes) drift in a small closed loop inside the frame and return to their starting spots` |
+| **Rain & Puddles** | `Rain streaks already in the frame recycle in place, and the puddle ripples pulse and settle back to the opening reflections` |
+| **Water / Ocean Reflections** | `Sunlit ripples shimmer across the water and the highlight pattern settles back to the opening arrangement` |
+| **Steam / Mist / Incense** | `A slender wisp of steam (or mist, or incense) curls upward and eases back into the same opening plume` |
+| **Neon / Lanterns / Firelight** | `Lantern glow (or a neon sign, or hearth firelight) breathes brighter and returns to its opening brightness and reflections` |
+| **Clouds & Dappled Light** | `Dappled light shifts slightly across the subject and high clouds drift a short way, then both return to their opening positions` |
+| **Embers / Spore Motes** | `Glowing embers (or bioluminescent spores) rise a short distance inside the frame and the same pattern returns to its opening arrangement` |
 
-### Anti-Drift Negative Rules (NEVER Put These in Live Wallpaper Prompts)
-- Avoid `camera pans`, `slow push-in`, `zoom out`, `dolly`, `orbit`, `handheld` — **any camera motion creates a jarring jump cut on loop!**
-- Avoid `turns head suddenly`, `walks away`, `runs`, `jumps`, `dramatic windstorm`, `explosion` — causes face/hand warping and breaks loop continuity.
-- Avoid requesting new characters or major objects that do not exist in the start frame.
+### Keep These Out of the Prompt
+- Camera moves: `pan`, `push-in`, `zoom`, `dolly`, `orbit`, `handheld`. Any of them makes the end frame, which is the original still, fight the shot.
+- One-way action: `walks away`, `runs`, `turns their head and holds it`, `flies out of frame`, `petals blow away`, `snow piles up`, `traffic crosses and exits`. The end frame still shows the opening picture, so the model smears or snaps.
+- A blink that is still closed at the end when the still shows open eyes, or a blink that starts when the still shows closed eyes.
+- New characters or objects that are not in the still.
+- A plan to repair an exit with an FFmpeg crossfade. `xfade` ghosts whatever is moving at the join. Butterflies and petals show the ghosting most clearly.
 
 ---
 
-## 3. 12 Ready-to-Run Locked-Camera Video Prompts (Paired 1-to-1 with `image_prompt_cookbook.md`)
+## 3. 12 Ready-to-Run Prompts (Paired 1-to-1 with `image_prompt_cookbook.md`)
 
-### Genre A — Sunlit & Chiaroscuro Anime Portraits (Verified Flagship Style)
+Each prompt assumes the paired still is loaded in **both** frame slots.
 
-#### `01_sunlit_butterfly_crown` — 逆光花冠蝴蝶少女 (Verified 4K Master)
+### Genre A — Sunlit & Chiaroscuro Anime Portraits
+
+#### `01_sunlit_butterfly_crown` — 逆光花冠蝴蝶少女
 ```text
-Locked static camera, zero camera pan or zoom. Ethereal sunlit anime live wallpaper loop. A gentle warm afternoon breeze softly ruffles the blonde woman's golden braided hair, loose sunlit curls, and white lace shoulder straps while her eyes remain peacefully closed. Two or three translucent iridescent crystal-white butterflies flutter gracefully and slowly through the golden sunlit air around her hair and wildflowers. Subtle shimmering light sparkles across her antique gold floral crown and foreground white blossoms. Keep the deep cobalt sky, stone palace arch, and painterly anime illustration style completely stable and faithful to the first frame.
+Locked static camera, zero camera pan or zoom. Ethereal sunlit anime live wallpaper. The same image is the first frame and the last frame. A gentle warm breeze ruffles the blonde woman's golden braids, loose curls, and white lace shoulder straps, then lets them settle back to their exact starting positions. Her eyes stay peacefully closed the whole time. Two or three translucent iridescent crystal-white butterflies circle slowly around her hair and wildflowers, never leaving the frame, and glide back to their exact starting positions. Light on her antique gold floral crown and the foreground white blossoms shimmers and returns to the opening sparkle. Keep the deep cobalt sky, stone palace arch, and painterly anime style stable. By the final frame the picture matches the opening image.
 ```
 
-#### `02_chiaroscuro_peony_blink` — 暗调繁花逆光眨眼少女 (Verified 4K Master)
+#### `02_chiaroscuro_peony_blink` — 暗调繁花逆光眨眼少女
 ```text
-Locked static camera, zero camera movement. Intimate chiaroscuro painterly anime live wallpaper loop. The young blonde woman gazes softly through warm dappled late-afternoon sunlight, then slowly closes her eyes in a serene, lingering blink and gently opens them again to reveal her luminous glowing amber-gold eyes. Soft strands of golden hair around her cheeks and the pink peonies and crimson roses woven into her hair sway imperceptibly in a warm breeze. Dappled leafy sunlight shifts very subtly across her cheek while two tiny soft-focus pink flower petals drift languidly across the dark shadowed air. Preserve exact painterly brushstrokes, lighting, and facial identity of the first frame.
+Locked static camera, zero camera movement. Intimate chiaroscuro painterly anime live wallpaper. The same image is the first frame and the last frame. The young blonde woman begins with open luminous amber-gold eyes, slowly closes them in one serene blink, and opens them again so her eyes finish exactly as they began. Soft hair at her cheeks and the pink peonies and crimson roses woven into her hair sway in a warm breeze and settle back to their opening positions. Dappled sunlight shifts slightly across her cheek and returns. Two tiny soft-focus pink petals drift in a small closed loop inside the frame, never exiting, and come back to their starting spots. Preserve the painterly brushstrokes, lighting, and facial identity. By the final frame the picture matches the opening image.
 ```
 
 ---
@@ -66,12 +79,12 @@ Locked static camera, zero camera movement. Intimate chiaroscuro painterly anime
 
 #### `03_summer_coastal_train` — 盛夏海边铁道与积雨云
 ```text
-Locked static tripod camera, zero camera pan or zoom. Tranquil anime scenery live wallpaper loop. A gentle summer ocean breeze sends soft ripples through the foreground green grass and wildflowers while bright sunlight shimmers continuously across the sparkling turquoise sea surface. Towering white cumulonimbus clouds drift almost imperceptibly across the deep blue sky, and subtle sunlit haze glimmers near the distant coastal track. Keep the railway crossing gate, horizon, train, and crisp hand-painted anime style completely steady and faithful to the first frame.
+Locked static tripod camera, zero camera pan or zoom. Tranquil anime scenery live wallpaper. The same image is the first frame and the last frame. A summer breeze bends the foreground grass and wildflowers in a slow sway that returns them to their opening pose. Sunlight shimmers across the turquoise sea and the sparkle pattern settles back to the opening arrangement. The towering white clouds drift only a short distance and ease back to their opening positions above the horizon. No new objects enter or leave. Keep the railway crossing gate, horizon, train, and hand-painted style steady. By the final frame the picture matches the opening image.
 ```
 
 #### `04_rainy_shrine_lanterns` — 雨夜神社石阶与暖光灯笼
 ```text
-Locked static tripod camera, zero camera movement. Atmospheric rainy night anime live wallpaper loop. Soft steady rain streaks fall quietly through the warm glow of the paper lanterns lining the wet stone steps, creating tiny shimmering ripples across the rain puddles and glistening wet stone surfaces. Warm amber candlelight flickers gently inside the lanterns while faint blue-violet mountain mist drifts slowly between the distant cedar trees and slightly trembling crimson maple leaves. Preserve the torii gate, stone steps, and painterly anime background art completely faithful to the first frame.
+Locked static tripod camera, zero camera movement. Atmospheric rainy night anime live wallpaper. The same image is the first frame and the last frame. Rain streaks already in the frame drift and recycle inside the shot, and the puddle ripples pulse and return to the opening reflections on the wet stone. Warm amber flames inside the paper lanterns flicker and settle back to the opening glow. Crimson maple leaves tremble in place without detaching or leaving the frame. Distant blue-violet mist drifts slightly and returns. Preserve the torii gate, stone steps, and painterly background. By the final frame the picture matches the opening image.
 ```
 
 ---
@@ -80,12 +93,12 @@ Locked static tripod camera, zero camera movement. Atmospheric rainy night anime
 
 #### `05_neon_alley_noodle_shop` — 霓虹雨巷深夜拉面店
 ```text
-Locked static tripod camera, zero camera pan or zoom. Moody cyberpunk anime live wallpaper loop. Fine midnight rain falls continuously down the neon-lit alleyway, sending subtle ripples across the glowing magenta and cyan puddle reflections on the wet asphalt. Warm white steam curls lazily out from beneath the glowing ramen stall awning into the cool night air, while one distant neon sign hums with a gentle subtle flicker. Keep all buildings, cables, awning geometry, and crisp painterly cyberpunk artwork completely stable and faithful to the first frame.
+Locked static tripod camera, zero camera pan or zoom. Moody cyberpunk anime live wallpaper. The same image is the first frame and the last frame. Fine rain already falling in the alley recycles within the frame, and the magenta and cyan puddle reflections ripple and return to the opening pattern. Warm steam curls up from the ramen stall, thins, and re-forms into the same opening wisp. One neon sign flickers subtly and returns to its opening brightness. No new signs, people, or vehicles enter. Keep the buildings, cables, awning geometry, and painterly artwork stable. By the final frame the picture matches the opening image.
 ```
 
 #### `06_cyber_rooftop_skyline` — 赛博摩天楼雨夜天台
 ```text
-Locked static tripod camera, zero camera movement. Cinematic sci-fi anime live wallpaper loop. A cool high-altitude breeze softly ripples the hem of the lone figure's dark trench coat and loose hair while fine rain drifts past the wet rooftop railing. In the distant futuristic skyline, soft teal and coral holographic light beams shimmer subtly through drifting low clouds and tiny glowing points of distant traffic move smoothly along far skyways. Preserve the figure's calm silhouette, skyscraper architecture, and crisp matte-painting style completely faithful to the first frame.
+Locked static tripod camera, zero camera movement. Cinematic sci-fi anime live wallpaper. The same image is the first frame and the last frame. A cool breeze lifts the hem of the lone figure's dark trench coat and loose hair, then lets them fall back to the exact opening silhouette. The figure does not walk, turn, or leave. Fine rain drifts inside the frame and the wet railing returns to its opening sheen. Distant holographic beams and skyway lights pulse gently in place. Low clouds drift slightly and return. Preserve the skyline architecture and matte-painting style. By the final frame the picture matches the opening image.
 ```
 
 ---
@@ -94,12 +107,12 @@ Locked static tripod camera, zero camera movement. Cinematic sci-fi anime live w
 
 #### `07_misty_jiangnan_tea_pavilion` — 烟雨江南临水茶亭
 ```text
-Locked static tripod camera, zero camera pan or zoom. Serene Chinese ink-wash live wallpaper loop. Gossamer silver morning mist drifts slowly across the tranquil jade river while slender weeping willow branches sway delicately over the water, sending faint soft ripples across the reflections. Inside the wooden pavilion, a thin graceful thread of warm white steam curls upward from the celadon teapot and dissipates softly. Keep the wooden pavilion, distant misty karst mountains, and delicate mineral-pigment ink brushwork completely stable and faithful to the first frame.
+Locked static tripod camera, zero camera pan or zoom. Serene Chinese ink-wash live wallpaper. The same image is the first frame and the last frame. Silver morning mist drifts a short way across the jade river and thins back to the opening veil. Weeping willow branches sway over the water and return to their opening curve, and the ripples they raise settle back into the opening reflection. A thin thread of steam rises from the celadon teapot and curls back into the same opening wisp. Keep the wooden pavilion, distant karst mountains, and ink brushwork stable. By the final frame the picture matches the opening image.
 ```
 
 #### `08_crimson_maple_swordswoman` — 红枫古寺白衣侠女
 ```text
-Locked static tripod camera, zero camera movement. Poetic xianxia painterly anime live wallpaper loop. A gentle autumn sunset breeze softly lifts the ivory silk sleeves, long dark hair strands, and silver-embroidered hair ribbons of the calm swordswoman while her posture remains serene and unmoving. Translucent crimson maple leaves drift languidly through the warm golden rim light, and a delicate ribbon of pale incense smoke rises smoothly from the bronze courtyard burner. Preserve her exact profile, maple trunk, temple courtyard, and painterly brushwork faithful to the first frame.
+Locked static tripod camera, zero camera movement. Poetic xianxia painterly anime live wallpaper. The same image is the first frame and the last frame. A gentle breeze lifts the swordswoman's ivory sleeves, long dark hair, and silver hair ribbons, then lets them settle back to their exact opening drape. Her pose and profile stay still. Crimson maple leaves circle slowly inside the frame, never blowing away, and return to their starting positions. A ribbon of incense rises from the bronze burner and eases back to the opening plume. Preserve the maple trunk, temple courtyard, and painterly brushwork. By the final frame the picture matches the opening image.
 ```
 
 ---
@@ -108,12 +121,12 @@ Locked static tripod camera, zero camera movement. Poetic xianxia painterly anim
 
 #### `09_moonlit_cathedral_embers` — 残月哥特废墟与余烬
 ```text
-Locked static tripod camera, zero camera pan or zoom. Atmospheric dark fantasy live wallpaper loop. Tiny luminous golden embers float slowly and continuously upward through the shadowed stone courtyard while wisps of pale silver night cloud drift gently across the colossal crescent moon. Tattered crimson banners hanging from the ruined Gothic pillars sway softly in a cool night draft, and subtle warm firelight flickers faintly along the lower stonework. Keep the cathedral arches, statues, moon position, and painterly dark-fantasy brushwork completely steady and faithful to the first frame.
+Locked static tripod camera, zero camera pan or zoom. Atmospheric dark fantasy live wallpaper. The same image is the first frame and the last frame. Golden embers already in the courtyard rise a short distance and the same glow pattern returns to its opening arrangement, staying inside the frame. Pale clouds drift slightly across the crescent moon and return, leaving the moon unmoved. Tattered crimson banners sway and settle back to their opening hang. Warm firelight along the lower stonework flickers and returns to the opening brightness. Keep the cathedral arches, statues, and painterly brushwork steady. By the final frame the picture matches the opening image.
 ```
 
 #### `10_bioluminescent_crystal_cave` — 幽蓝发光水晶森林
 ```text
-Locked static tripod camera, zero camera movement. Ethereal fantasy grotto live wallpaper loop. Tiny glowing aqua-white bioluminescent spores drift lazily upward through soft volumetric light beams while gentle subtle ripples shimmer across the mirror-like turquoise pool reflecting the towering sapphire crystals. Faint crystalline light pulses breathe imperceptibly across the crystal facets and mossy hanging vines. Keep all crystal formations, cavern walls, and painterly concept-art textures completely stable and faithful to the first frame.
+Locked static tripod camera, zero camera movement. Ethereal fantasy grotto live wallpaper. The same image is the first frame and the last frame. Tiny bioluminescent spores drift in a slow closed loop through the light beams, never leaving the cavern, and return to their opening positions. Gentle ripples cross the turquoise pool and the surface settles back to the opening mirror reflection. Crystalline light pulses brighter, then returns to the opening glow on the same facets. Keep the crystal formations, cavern walls, and textures stable. By the final frame the picture matches the opening image.
 ```
 
 ---
@@ -122,10 +135,10 @@ Locked static tripod camera, zero camera movement. Ethereal fantasy grotto live 
 
 #### `11_lofi_rainy_window_cat` — 雨夜书桌窗台橘猫
 ```text
-Locked static tripod camera, zero camera pan or zoom. Cozy Lo-Fi anime live wallpaper loop. Gentle evening rain beads and trickles slowly down the wide windowpane against softly glowing blurred city lights outside. On the wooden windowsill, the curled ginger cat breathes peacefully with a tiny relaxed twitch of its ear and slow sway of its tail tip. Inside, slender wisps of warm steam rise lazily from the ceramic mug beside the softly glowing brass desk lamp while the wooden vinyl record spins smoothly at a steady slow pace. Keep the room layout, plants, and warm hand-painted Lo-Fi art style completely faithful to the first frame.
+Locked static tripod camera, zero camera pan or zoom. Cozy Lo-Fi anime live wallpaper. The same image is the first frame and the last frame. Rain beads already on the window swell and trickle a short way, then those same beads are back in their opening places. The curled ginger cat breathes, gives one tiny ear twitch and a slow sway of its tail tip, and returns to the exact resting pose. Steam rises from the ceramic mug and curls back into the opening wisp. The vinyl record completes exactly one slow revolution so the label finishes at its starting angle. Keep the room layout, plants, and hand-painted Lo-Fi style faithful. By the final frame the picture matches the opening image.
 ```
 
 #### `12_snowy_cabin_fireplace` — 雪夜木屋窗外飘雪
 ```text
-Locked static tripod camera, zero camera movement. Warm winter cabin live wallpaper loop. Soft white snowflakes drift gently and diagonally past the frosted wooden window into the quiet moonlit pine forest outside. Inside the cabin, warm golden firelight from the stone hearth flickers softly across the timber walls and knit blanket, while a delicate wisp of steam curls upward from the cup of hot cocoa resting by the window ledge. Keep the window frame, forest silhouettes, cabin interior, and cozy painterly textures completely stable and faithful to the first frame.
+Locked static tripod camera, zero camera movement. Warm winter cabin live wallpaper. The same image is the first frame and the last frame. Snowflakes already outside the window drift in a closed loop and return to their opening positions, without falling out of frame or piling up. Hearth firelight flickers across the timber walls and knit blanket and returns to the opening glow. A wisp of steam from the hot cocoa curls upward and settles back to the opening thread. Keep the window frame, forest silhouettes, cabin interior, and cozy textures stable. By the final frame the picture matches the opening image.
 ```
