@@ -8,7 +8,7 @@
 
 1. **Always 16:9 Widescreen with Breathing Room**: Place the main focal subject slightly off-center or cleanly framed with negative space (sky, dark bokeh, water, window glass) so desktop icons don't clash and particles have room to drift.
 2. **Strong Directional Light (Rim Light / Chiaroscuro / Volumetric Glow)**: Backlit sunlit hair, dappled leaf shadows, glowing neon rain reflections, or moonlight mist make even 1% motion feel cinematic in 4K.
-3. **Plant 2–3 Natural Micro-Motion Anchors**: Explicitly include elements that move organically on a locked camera — loose hair strands, translucent butterflies, falling petals, rain streaks, steam wisps, ripples, lantern glow, drifting embers, or open expressive eyes (for a gentle blink).
+3. **Plant 2–3 Natural Micro-Motion Anchors**: Explicitly include elements that move organically on a locked camera — loose hair strands, translucent butterflies, petals, rain streaks, steam wisps, ripples, lantern glow, embers, or open expressive eyes (for one completed blink). The same plate is later locked as both the first frame and the last frame, so each anchor needs a closed path back to the position painted here. Butterflies should have room to circle inside the frame. Petals and snow should sit in the air, able to drift and return, rather than already exiting an edge.
 4. **Freeze the Core Pose (Static or Semi-Static)**: Characters should rest, gaze, sit, or stand peacefully — avoid mid-jump, running, fighting, or extreme hand gestures that cause AI video warping.
 5. **Clean Frame Hygiene**: Always exclude UI overlays, text, borders, watermarks, or split panels (`no text, no watermark, no frame, clean edge-to-edge 16:9 wallpaper composition`).
 
